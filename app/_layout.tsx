@@ -115,6 +115,14 @@ export default function RootLayout() {
     return null;
   }
 
+  if (!publishableKey) {
+    return (
+      <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center', backgroundColor: '#000' }}>
+        <Text style={{ color: '#fff' }}>Missing Clerk Publishable Key. Please check your configuration.</Text>
+      </View>
+    );
+  }
+
   return (
     <GestureHandlerRootView style={{ flex: 1 }}>
       <ClerkProvider publishableKey={publishableKey} tokenCache={tokenCache}>

@@ -5,27 +5,11 @@
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./app/web-app-manifest-512x512.png",
-    "scheme": "Shivortex",
+    "scheme": "shivortex",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "cli": {
       "appVersionSource": "local"
-    },
-    "ios": {
-      "supportsTablet": true,
-      "bundleIdentifier": "n",
-      "infoPlist": {
-        "ITSAppUsesNonExemptEncryption": false
-      }
-    },
-    "android": {
-      "adaptiveIcon": {
-        "backgroundColor": "#000000",
-        "foregroundImage": "./app/web-app-manifest-512x512.png"
-      },
-      "edgeToEdgeEnabled": true,
-      "predictiveBackGestureEnabled": false,
-      "package": "com.master_omkar.shivortex"
     },
     "web": {
       "output": "server",
@@ -39,32 +23,9 @@
           "image": "./assets/images/splash-icon.png",
           "imageWidth": 200,
           "resizeMode": "contain",
-          "backgroundColor": "#ffffff",
+          "backgroundColor": "#000000",
           "dark": {
             "backgroundColor": "#000000"
-          }
-        }
-      ],
-      "expo-secure-store",
-      [
-        "expo-notifications",
-        {
-          "icon": "./assets/images/icon.png",
-          "color": "#E6F4FE",
-          "sounds": [
-            "./assets/siren.wav"
-          ]
-        }
-      ],
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "packagingOptions": {
-              "pickFirst": [
-                "META-INF/versions/9/OSGI-INF/MANIFEST.MF"
-              ]
-            }
           }
         }
       ]
@@ -74,10 +35,7 @@
       "reactCompiler": true
     },
     "extra": {
-      "router": {},
-      "eas": {
-        "projectId": "8cd8f718-dd3e-4491-853d-c700b0e1a3b0"
-      }
+      "router": {}
     }
   }
 }
