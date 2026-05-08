@@ -12,7 +12,7 @@
       "appVersionSource": "local"
     },
     "web": {
-      "output": "server",
+      "output": "static",
       "favicon": "./public/favicon.png"
     },
     "plugins": [

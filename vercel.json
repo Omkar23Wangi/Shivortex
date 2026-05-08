@@ -1,19 +1,11 @@
 {
     "buildCommand": "npx expo export --platform web",
-    "outputDirectory": "dist/server",
+    "outputDirectory": "dist",
     "cleanUrls": true,
     "framework": null,
     "rewrites": [
         {
-            "source": "/_expo/(.*)",
-            "destination": "/_expo/$1"
-        },
-        {
-            "source": "/assets/(.*)",
-            "destination": "/assets/$1"
-        },
-        {
-            "source": "/(.*)",
+            "source": "/((?!api/|_expo/|assets/).*)",
             "destination": "/index.html"
         }
     ]
