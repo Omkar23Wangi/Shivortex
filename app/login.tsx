@@ -5,7 +5,7 @@ import { useRouter } from "expo-router";
 import * as WebBrowser from 'expo-web-browser';
 import * as Linking from 'expo-linking';
 import React, { useCallback, useEffect, useState } from 'react';
-import { ActivityIndicator, Image, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
+import { ActivityIndicator, Image, Platform, StyleSheet, Text, TouchableOpacity, View, useWindowDimensions } from "react-native";
 import Toast from 'react-native-toast-message';
 import { Colors } from '../constants/Colors';
 
@@ -13,11 +13,15 @@ WebBrowser.maybeCompleteAuthSession();
 
 function useWarmUpBrowser() {
     useEffect(() => {
-        // Warm up the android browser to improve UX
+        // Warm up the android browser to improve UX (native only)
         // https://docs.expo.dev/guides/authentication/#improving-user-experience
-        void WebBrowser.warmUpAsync();
+        if (Platform.OS !== 'web') {
+            void WebBrowser.warmUpAsync();
+        }
         return () => {
-            void WebBrowser.coolDownAsync();
+            if (Platform.OS !== 'web') {
+                void WebBrowser.coolDownAsync();
+            }
         };
     }, []);
 }
@@ -40,9 +44,12 @@ export default function LoginScreen() {
     const onLoginPress = useCallback(async () => {
         setLoading(true);
         try {
+            const redirectUrl = Platform.OS === 'web'
+                ? window.location.origin + '/home'
+                : Linking.createURL('/home', { scheme: 'shivortex' });
             const { createdSessionId, setActive } = await startSSOFlow({
                 strategy: 'oauth_google',
-                redirectUrl: Linking.createURL('/home', { scheme: 'shivortex' }),
+                redirectUrl,
             });
 
             if (createdSessionId && setActive) {
